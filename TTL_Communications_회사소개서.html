@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTL Communications 회사소개서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 컨퍼런스 무대용. 절제되고 자신감 있는 에이전시 톤, 장식보다 여백
+   IDEA: 녹음 스튜디오의 믹싱 콘솔 — 한 줄기 소리(파형)가 세 채널(그라운드)로 나뉘어 하나의 캠페인이 됨
+   PICTURE: 표지와 마지막 장의 살아 움직이는 파형, 그라운드 장의 3채널 페이더, 신호가 흐르는 캠페인 경로
+   COLOUR and TYPE: 그래파이트 #141317 · 웜 화이트 #F3F0EA · 시그널 코랄 #FF5436 / Inter Tight + Noto Sans KR
+   LAYOUT: 1920×1080 고정 무대를 화면 비율에 맞춰 축소, 하단 트랜스포트 바(재생·이동·목차) */
+:root{--ink:#141317;--paper:#F3F0EA;--coral:#FF5436;--mute-d:#9A96A0;--mute-l:#6E6A73;--line-d:rgba(243,240,234,.14);--line-l:rgba(20,19,23,.13);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;background:#0a0a0c;overflow:hidden}
+body{font-family:'Noto Sans KR','Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+.en{font-family:'Inter Tight','Noto Sans KR',sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1));overflow:hidden;background:var(--ink)}
+.slide{position:absolute;inset:0;padding:110px 140px 150px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.dark{background:var(--ink);color:var(--paper);--mute:var(--mute-d);--line:var(--line-d)}
+.light{background:var(--paper);color:var(--ink);--mute:var(--mute-l);--line:var(--line-l)}
+.hot{background:var(--coral);color:var(--ink);--mute:rgba(20,19,23,.62);--line:rgba(20,19,23,.2)}
+.a{opacity:0;transform:translateY(44px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*130ms + 150ms)}
+.on .a{opacity:1;transform:none}
+.lab{font:500 26px/1 'Inter Tight',sans-serif;color:var(--mute);display:flex;align-items:center;gap:16px}
+.lab::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.hot .lab::before{background:var(--ink)}
+h2{font-weight:700;font-size:80px;line-height:1.1;letter-spacing:-.035em;margin-top:34px;text-wrap:balance}
+.lead{font-size:32px;line-height:1.62;font-weight:400;color:var(--mute);margin-top:34px;max-width:1080px}
+.src{position:absolute;left:140px;bottom:70px;font-size:20px;color:var(--mute)}
+/* cover */
+.brand{display:flex;align-items:center;gap:22px;font:600 28px/1 'Inter Tight'}
+.mark{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--coral);color:var(--ink);font:800 22px/1 'Inter Tight';letter-spacing:-.02em}
+.mega{font:800 208px/.92 'Inter Tight',sans-serif;letter-spacing:-.055em;margin-top:120px}
+.mega span{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.cover-sub{display:flex;gap:48px;margin-top:46px;font-size:34px;color:var(--mute)}
+.cover-sub b{color:var(--paper);font-weight:500}
+.wave{position:absolute;left:0;right:0;bottom:0;height:300px;display:flex;align-items:flex-end;gap:6px;padding:0 140px 120px}
+.wave i{flex:1;height:100%;background:var(--paper);opacity:.22;border-radius:6px;transform-origin:bottom;transform:scaleY(.1)}
+.wave i.h{background:var(--coral);opacity:1}
+/* about */
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:120px;height:100%}
+.rename{align-self:center;display:grid;gap:26px}
+.old{font:700 120px/1 'Inter Tight';color:var(--mute);position:relative;width:max-content;opacity:.55}
+.old::after{content:"";position:absolute;left:-8px;right:-8px;top:54%;height:8px;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) 1.1s}
+.on .old::after{transform:scaleX(1)}
+.new{font:800 210px/.9 'Inter Tight';letter-spacing:-.05em}
+.new small{display:block;font:500 30px/1.3 'Noto Sans KR';letter-spacing:0;color:var(--mute);margin-top:22px}
+.facts{position:absolute;left:140px;right:140px;bottom:120px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.facts div{padding:30px 40px 0 0}
+.facts b{display:block;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.facts span{display:block;font-size:24px;color:var(--mute);margin-top:12px;line-height:1.5}
+/* name */
+.letters{display:flex;gap:28px;margin-top:70px;height:560px}
+.lt{flex:1;border:2px solid var(--line);border-radius:36px;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:flex .9s var(--ease),background .6s,border-color .6s,color .6s;overflow:hidden;position:relative;outline:none}
+.lt:focus-visible{border-color:var(--coral)}
+.lt .L{font:800 260px/.8 'Inter Tight';letter-spacing:-.05em}
+.lt .w{font:700 52px/1 'Inter Tight';letter-spacing:-.03em;white-space:nowrap}
+.lt .k{font-size:28px;line-height:1.55;color:var(--mute);margin-top:18px;max-width:560px;opacity:0;transform:translateY(20px);transition:.7s var(--ease)}
+.lt.act{flex:2.3;background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.lt.act .k{opacity:1;transform:none;color:rgba(20,19,23,.75)}
+.note{margin-top:40px;font-size:24px;color:var(--mute)}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:110px;border-top:3px solid var(--ink)}
+.nums div{padding:44px 40px 0 0}
+.n{font:800 210px/1 'Inter Tight';letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n sup{font-size:.45em;vertical-align:.95em;margin-left:4px}
+.nl{font-size:34px;font-weight:500;margin-top:18px}
+/* history */
+.tl{position:absolute;left:140px;right:140px;top:560px}
+.tl-line{height:4px;background:var(--line);border-radius:4px;position:relative}
+.tl-fill{position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left;transition:transform 3s var(--ease) .5s;border-radius:4px}
+.on .tl-fill{transform:scaleX(1)}
+.tl-nodes{display:grid;grid-template-columns:repeat(6,1fr);gap:30px;margin-top:-14px}
+.node{position:relative;padding-top:58px;transition:transform .4s var(--ease)}
+.node::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--paper);border:5px solid var(--coral)}
+.node:hover{transform:translateY(-8px)}
+.node .y{font:700 44px/1 'Inter Tight';letter-spacing:-.03em}
+.node p{font-size:25px;line-height:1.5;margin-top:18px;color:var(--mute)}
+.node.last::before{background:var(--coral)}
+.node.last .y{color:var(--coral)}
+/* grounds mixer */
+.mix{display:grid;grid-template-columns:600px 1fr;gap:80px;height:100%}
+.strips{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;height:760px;align-self:center}
+.strip{border-radius:34px;background:rgba(243,240,234,.05);border:2px solid var(--line);padding:40px 38px;display:grid;grid-template-rows:auto auto 1fr auto;cursor:pointer;transition:background .6s,border-color .6s;outline:none;position:relative}
+.strip:focus-visible{border-color:var(--coral)}
+.strip .nm{font:700 40px/1.1 'Inter Tight';letter-spacing:-.02em}
+.strip .role{font-size:26px;color:var(--mute);margin-top:12px}
+.fader{position:relative;margin:34px 0;display:flex;gap:30px;align-items:stretch}
+.track{width:8px;border-radius:8px;background:var(--line);position:relative}
+.knob{position:absolute;left:50%;width:58px;height:30px;border-radius:9px;background:var(--paper);transform:translate(-50%,50%);bottom:var(--lvl,30%);transition:bottom 1s var(--ease);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.meter{flex:1;display:flex;gap:6px;align-items:flex-end}
+.meter i{flex:1;background:var(--coral);border-radius:4px;height:10%;opacity:.25;transition:height .25s}
+.strip .desc{font-size:25px;line-height:1.55;color:var(--mute)}
+.strip.act{background:var(--paper);color:var(--ink);border-color:var(--paper);--mute:var(--mute-l);--line:var(--line-l)}
+.strip.act .knob{background:var(--coral)}
+.strip.act .meter i{opacity:1}
+.hint{font-size:22px;color:var(--mute);margin-top:40px}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:90px}
+.st{border-top:3px solid var(--ink);padding-top:30px;position:relative}
+.st .no{font:600 24px/1 'Inter Tight';color:var(--coral)}
+.st b{display:block;font-size:40px;font-weight:700;margin-top:18px;letter-spacing:-.02em}
+.st p{font-size:25px;line-height:1.55;color:var(--mute);margin-top:14px}
+.st.key{border-top-color:var(--coral)}
+.badge{position:absolute;right:140px;top:110px;width:250px;height:250px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-align:center;font:700 34px/1.2 'Inter Tight'}
+.badge svg{position:absolute;inset:0;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* flow */
+.flow{position:absolute;left:140px;right:140px;top:430px;height:470px}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fnodes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.fn{display:flex;flex-direction:column;align-items:flex-start;padding-top:20px}
+.dot{width:150px;height:150px;border-radius:50%;border:3px solid var(--paper);display:grid;place-items:center;font:700 34px/1 'Noto Sans KR';background:var(--ink)}
+.fn:last-child .dot{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.fn b{font:700 34px/1.2 'Inter Tight';margin-top:36px}
+.fn p{font-size:25px;line-height:1.5;color:var(--mute);margin-top:12px;max-width:340px}
+/* group */
+.orbit{position:relative;width:820px;height:760px;align-self:center}
+.orbit svg{position:absolute;inset:0}
+.orb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;font:700 34px/1.15 'Inter Tight'}
+.orb.c{width:260px;height:260px;background:var(--coral);font-size:56px;letter-spacing:-.03em}
+.orb.s{width:200px;height:200px;background:var(--ink);color:var(--paper);transition:transform .5s var(--ease)}
+.orb.s:hover{transform:translate(-50%,-50%) scale(1.06)}
+.dash{stroke-dasharray:10 14;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-48}}
+.rows{align-self:center;display:grid;gap:44px}
+.rows div{border-top:2px solid var(--line);padding-top:26px}
+.rows b{font:700 38px/1 'Inter Tight'}
+.rows p{font-size:26px;line-height:1.55;color:var(--mute);margin-top:14px}
+/* promise */
+.quote{font-weight:900;font-size:118px;line-height:1.08;letter-spacing:-.045em;margin-top:60px;max-width:1500px;text-wrap:balance}
+.by{font-size:26px;margin-top:30px;color:var(--mute)}
+.pillars{position:absolute;left:140px;right:140px;bottom:130px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pillars div{background:var(--ink);color:var(--paper);border-radius:30px;padding:36px 40px;transition:transform .5s var(--ease)}
+.pillars div:hover{transform:translateY(-10px)}
+.pillars b{font-size:36px;font-weight:700}
+.pillars p{font-size:24px;line-height:1.5;color:var(--mute-d);margin-top:12px}
+/* close */
+.closing{font-weight:800;font-size:128px;line-height:1.05;letter-spacing:-.05em;margin-top:110px}
+.contact{display:flex;gap:80px;margin-top:56px;font-size:28px;color:var(--mute)}
+.contact b{display:block;color:var(--paper);font-weight:500;font-size:30px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:60px;padding:22px 36px;border-radius:99px;background:var(--coral);color:var(--ink);font:600 28px/1 'Inter Tight';border:0;cursor:pointer;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateX(8px)}
+/* transport */
+#bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:8px;border-radius:99px;background:rgba(20,19,23,.82);backdrop-filter:blur(14px);color:#F3F0EA;font:500 15px/1 'Inter Tight',sans-serif;z-index:5;transition:opacity .5s,transform .5s;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#bar.idle{opacity:0;transform:translate(-50%,14px);pointer-events:none}
+#bar button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer}
+#bar button:hover{background:rgba(243,240,234,.12)}
+#bar button:focus-visible{outline:2px solid #FF5436}
+#bar svg{width:20px;height:20px}
+#play{background:#FF5436!important;color:#141317!important}
+.prog{width:150px;height:4px;background:rgba(243,240,234,.2);border-radius:4px;overflow:hidden;margin:0 10px}
+.prog i{display:block;height:100%;width:0;background:#FF5436}
+#count{min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+#ttl{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9A96A0;padding-right:8px}
+#dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:5;transition:opacity .5s}
+#dots.idle{opacity:0}
+#dots button{width:12px;height:12px;border-radius:50%;border:2px solid rgba(243,240,234,.6);background:transparent;cursor:pointer;padding:0;mix-blend-mode:difference}
+#dots button.on{background:#FF5436;border-color:#FF5436}
+#grid{position:fixed;inset:0;background:rgba(10,10,12,.92);backdrop-filter:blur(10px);z-index:9;display:none;place-items:center;padding:40px}
+#grid.open{display:grid}
+#grid ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;width:min(1100px,100%)}
+#grid li button{width:100%;text-align:left;padding:22px;border-radius:18px;border:1px solid rgba(243,240,234,.15);background:rgba(243,240,234,.04);color:#F3F0EA;font:500 17px/1.4 'Noto Sans KR';cursor:pointer;min-height:96px}
+#grid li button span{display:block;color:#FF5436;font:600 14px/1 'Inter Tight';margin-bottom:10px}
+#grid li button:hover,#grid li button.cur{border-color:#FF5436}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+@media (max-width:600px){#ttl,.prog{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="slide dark" data-title="표지" data-dur="9000">
+  <div class="brand a"><span class="mark">TTL</span>Company profile 2026</div>
+  <h1 class="mega a" style="--d:1">TTL<span>Communications</span></h1>
+  <div class="cover-sub a" style="--d:2"><b>티티엘 커뮤니케이션즈</b><span class="en">Transformation Trend Leader</span></div>
+  <div class="wave" data-bars="110"></div>
+</section>
+
+<section class="slide light" data-title="회사 소개" data-dur="10000">
+  <div class="two">
+    <div>
+      <div class="lab a">About us</div>
+      <h2 class="a" style="--d:1">소리로 시작해,<br>모든 접점으로.</h2>
+      <p class="lead a" style="--d:2">티티엘 커뮤니케이션즈는 SOOP 계열의 통합 마케팅 기업입니다. 국내 라디오 광고 시장을 개척해 온 프리비알(FreeBR)이 2026년 4월, 오디오를 넘어 디지털과 오프라인까지 아우르는 새 이름으로 출발했습니다.</p>
+    </div>
+    <div class="rename">
+      <div class="old a" style="--d:2">FreeBR</div>
+      <div class="new a" style="--d:4">TTL<small>2026년 4월 사명 변경 · 통합 마케팅 기업으로 전환</small></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="a" style="--d:5"><b>자체 녹음 스튜디오</b><span>기획부터 제작까지 한 지붕 아래서</span></div>
+    <div class="a" style="--d:6"><b>제작·송출·마케팅 원스톱</b><span>만들고, 내보내고, 운영까지</span></div>
+    <div class="a" style="--d:7"><b>미디어·디지털·오프라인</b><span>세 개의 그라운드로 재편</span></div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="TTL의 의미" data-dur="11000">
+  <div class="lab a">Our name</div>
+  <h2 class="a" style="--d:1">TTL, 이름에 담은 방향</h2>
+  <div class="letters a" style="--d:2" id="letters">
+    <div class="lt act" tabindex="0"><div class="L en">T</div><div><div class="w en">Transformation</div><p class="k">변화를 설계합니다. 오디오 광고에서 쌓은 제작력을 디지털과 오프라인으로 확장합니다.</p></div></div>
+    <div class="lt" tabindex="0"><div class="L en">T</div><div><div class="w en">Trend</div><p class="k">흐름을 먼저 읽습니다. 소비자가 듣고, 보고, 머무는 곳을 데이터로 찾습니다.</p></div></div>
+    <div class="lt" tabindex="0"><div class="L en">L</div><div><div class="w en">Leader</div><p class="k">성과로 앞섭니다. 고객사의 실제 결과로 이어지는 캠페인을 만듭니다.</p></div></div>
+  </div>
+  <p class="note a" style="--d:3">광고업계에서 TTL은 Through The Line, 곧 ATL과 BTL을 잇는 통합 캠페인을 뜻하기도 합니다.</p>
+</section>
+
+<section class="slide hot" data-title="숫자로 본 TTL" data-dur="9000">
+  <div class="lab a">In numbers</div>
+  <h2 class="a" style="--d:1">20여 년, 쌓아 온 제작과 운영의 경험</h2>
+  <div class="nums">
+    <div class="a" style="--d:2"><div class="n en"><span data-count="20">0</span><sup>+</sup></div><div class="nl">년의 업력</div></div>
+    <div class="a" style="--d:3"><div class="n en"><span data-count="6000">0</span><sup>+</sup></div><div class="nl">건의 캠페인</div></div>
+    <div class="a" style="--d:4"><div class="n en"><span data-count="4000">0</span><sup>+</sup></div><div class="nl">곳의 파트너사</div></div>
+  </div>
+  <p class="src">출처: 스마트투데이·디지털투데이, 2026년 4월 6일 보도</p>
+</section>
+
+<section class="slide light" data-title="연혁" data-dur="11000">
+  <div class="lab a">History</div>
+  <h2 class="a" style="--d:1">라디오에서 통합 마케팅까지</h2>
+  <div class="tl">
+    <div class="tl-line"><div class="tl-fill"></div></div>
+    <div class="tl-nodes">
+      <div class="node a" style="--d:3"><div class="y en">2000s</div><p>국내 라디오 광고 시장 개척. 인터넷 라디오 미디어랩, 자체 녹음 스튜디오</p></div>
+      <div class="node a" style="--d:5"><div class="y en">2022</div><p>디지털마케팅 사업부 신설, 전문 인력 충원</p></div>
+      <div class="node a" style="--d:7"><div class="y en">2023</div><p>라이브 커머스 사업 진출, 중소기업 제품 판매 지원</p></div>
+      <div class="node a" style="--d:9"><div class="y en">2025.03</div><p>SOOP, 플레이디 인수. 그룹 통합 광고 체계 구축</p></div>
+      <div class="node a" style="--d:11"><div class="y en">2025.12</div><p>플레이디와 기획·제작·운영 협업 시작</p></div>
+      <div class="node last a" style="--d:13"><div class="y en">2026.04</div><p>티티엘 커뮤니케이션즈로 사명 변경, 3개 그라운드 체제</p></div>
+    </div>
+  </div>
+  <p class="src">출처: 이코노미스트(2023.05), 디지털데일리(2025.03), 스마트투데이(2026.04)</p>
+</section>
+
+<section class="slide dark" data-title="세 개의 그라운드" data-dur="13000">
+  <div class="mix">
+    <div style="align-self:center">
+      <div class="lab a">Business</div>
+      <h2 class="a" style="--d:1">세 개의 그라운드,<br>하나의 캠페인</h2>
+      <p class="lead a" style="--d:2;font-size:30px">믹싱 콘솔의 채널처럼, 캠페인마다 각 그라운드의 비중을 조절해 하나의 소리로 만듭니다.</p>
+      <p class="hint a" style="--d:3">채널을 눌러 자세히 보기</p>
+    </div>
+    <div class="strips a" style="--d:2" id="strips">
+      <div class="strip act" tabindex="0"><div class="nm">Media<br>Ground</div><div class="role">인지를 만든다</div><div class="fader"><div class="track"><div class="knob"></div></div><div class="meter"></div></div><p class="desc">오디오와 영상 광고로 브랜드 인지도를 높입니다.</p></div>
+      <div class="strip" tabindex="0"><div class="nm">Digital<br>Ground</div><div class="role">반응을 끌어낸다</div><div class="fader"><div class="track"><div class="knob"></div></div><div class="meter"></div></div><p class="desc">데이터 기반 타겟팅과 콘텐츠 확산으로 소비자 반응을 만듭니다.</p></div>
+      <div class="strip" tabindex="0"><div class="nm">Offline<br>Ground</div><div class="role">경험을 남긴다</div><div class="fader"><div class="track"><div class="knob"></div></div><div class="meter"></div></div><p class="desc">팝업과 BTL 이벤트로 브랜드를 직접 경험하는 접점을 만듭니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-title="미디어 그라운드" data-dur="10000">
+  <div class="lab a">Media Ground</div>
+  <h2 class="a" style="--d:1">들리는 광고를<br>가장 잘 아는 팀</h2>
+  <p class="lead a" style="--d:2">20여 년간 라디오·오디오 광고를 만들어 온 제작력이 출발점입니다. 자체 스튜디오에서 만든 소리를 영상과 디지털 매체로 넓혀 갑니다.</p>
+  <div class="badge a" style="--d:3"><svg viewBox="0 0 250 250"><defs><path id="cp" d="M125,125 m-98,0 a98,98 0 1,1 196,0 a98,98 0 1,1 -196,0"/></defs><text fill="#FF5436" font-family="Inter Tight" font-size="17" font-weight="600" letter-spacing="3"><textPath href="#cp">RECORD · MIX · ON AIR · RECORD · MIX · ON AIR ·</textPath></text></svg><span>Own<br>Studio</span></div>
+  <div class="steps">
+    <div class="st a" style="--d:3"><div class="no en">Plan</div><b>기획</b><p>타깃과 매체에 맞춘 메시지 설계</p></div>
+    <div class="st a" style="--d:4"><div class="no en">Write</div><b>카피·스크립트</b><p>귀로 듣는 광고를 위한 문장</p></div>
+    <div class="st key a" style="--d:5"><div class="no en">Record</div><b>녹음·제작</b><p>자체 녹음 스튜디오에서 바로 제작</p></div>
+    <div class="st a" style="--d:6"><div class="no en">On air</div><b>송출·운영</b><p>매체 송출부터 마케팅 운영까지</p></div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="통합 캠페인" data-dur="11000">
+  <div class="lab a">How we work</div>
+  <h2 class="a" style="--d:1">듣고, 반응하고, 경험하게.</h2>
+  <div class="flow a" style="--d:2">
+    <svg viewBox="0 0 1640 470" preserveAspectRatio="none"><path id="fp" d="M75,95 L1305,95" stroke="rgba(243,240,234,.25)" stroke-width="3" fill="none" stroke-dasharray="6 10"/><circle r="12" fill="#FF5436"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#fp"/></animateMotion></circle></svg>
+    <div class="fnodes">
+      <div class="fn"><div class="dot">인지</div><b>Media</b><p>오디오·영상 광고로 듣고 알게 합니다</p></div>
+      <div class="fn"><div class="dot">반응</div><b>Digital</b><p>데이터 타겟팅과 콘텐츠 확산으로 찾아보게 합니다</p></div>
+      <div class="fn"><div class="dot">경험</div><b>Offline</b><p>팝업과 BTL 이벤트로 직접 만나게 합니다</p></div>
+      <div class="fn"><div class="dot">성과</div><b>Result</b><p>고객사의 실제 결과로 이어지는 캠페인</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide light" data-title="SOOP 그룹 시너지" data-dur="11000">
+  <div class="two" style="grid-template-columns:820px 1fr;gap:100px">
+    <div class="orbit a" style="--d:1">
+      <svg viewBox="0 0 820 760"><g stroke="#141317" stroke-width="3" fill="none"><line class="dash" x1="410" y1="400" x2="410" y2="120"/><line class="dash" x1="410" y1="400" x2="150" y2="620"/><line class="dash" x1="410" y1="400" x2="670" y2="620"/></g><circle cx="410" cy="400" r="250" stroke="rgba(20,19,23,.12)" stroke-width="2" fill="none"/></svg>
+      <div class="orb c en" style="left:410px;top:400px">TTL</div>
+      <div class="orb s en" style="left:410px;top:120px">SOOP</div>
+      <div class="orb s en" style="left:150px;top:620px">PlayD</div>
+      <div class="orb s en" style="left:670px;top:620px">CTTD</div>
+    </div>
+    <div style="align-self:center">
+      <div class="lab a">Group synergy</div>
+      <h2 class="a" style="--d:1;font-size:68px">SOOP 그룹의<br>광고 생태계 안에서</h2>
+      <div class="rows" style="margin-top:56px">
+        <div class="a" style="--d:2"><b class="en">SOOP</b><p>라이브 스트리밍 플랫폼. 크리에이터·e스포츠·라이브 커머스로 이어지는 매체와 접점</p></div>
+        <div class="a" style="--d:3"><b class="en">PlayD</b><p>2010년 설립, 연 5,000억 원 규모 광고를 운영하는 AI 기반 디지털 광고 기업. 2026 구글 애즈 임팩트 어워즈 앱 성장 부문 수상</p></div>
+        <div class="a" style="--d:4"><b class="en">CTTD</b><p>디지털 광고와 UX/UI 디자인 역량을 갖춘 광고 계열사</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">출처: 뉴데일리(2025.03), 디스이즈게임(2026.06), 이코노미스트(2026.11)</p>
+</section>
+
+<section class="slide hot" data-title="우리의 약속" data-dur="10000">
+  <div class="lab a">Our promise</div>
+  <p class="quote a" style="--d:1">“고객사의 실제 성과로 이어지는 캠페인.”</p>
+  <p class="by a" style="--d:2">티티엘 커뮤니케이션즈, 2026년 사명 변경 당시</p>
+  <div class="pillars">
+    <div class="a" style="--d:3"><b>만드는 힘</b><p>20여 년의 오디오 광고 제작력과 자체 스튜디오</p></div>
+    <div class="a" style="--d:4"><b>퍼뜨리는 힘</b><p>데이터 타겟팅과 SOOP 그룹의 매체·광고 역량</p></div>
+    <div class="a" style="--d:5"><b>경험시키는 힘</b><p>팝업과 BTL 이벤트로 만드는 오프라인 접점</p></div>
+  </div>
+</section>
+
+<section class="slide dark" data-title="마무리" data-dur="12000">
+  <div class="brand a"><span class="mark">TTL</span>TTL Communications</div>
+  <p class="closing a" style="--d:1">다음 트렌드,<br>함께 만들어요.</p>
+  <div class="contact a" style="--d:2">
+    <div>회사<b>티티엘 커뮤니케이션즈</b></div>
+    <div>그룹<b>SOOP 계열사</b></div>
+    <div>연락처<b>회사 자료 확인 후 기입</b></div>
+  </div>
+  <button class="btn a" style="--d:3" id="restart">처음으로 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <div class="wave" data-bars="110" style="height:220px;padding-bottom:110px"></div>
+</section>
+
+</div>
+
+<nav id="dots" aria-label="슬라이드"></nav>
+<div id="bar" role="toolbar" aria-label="발표 컨트롤">
+  <button id="prev" aria-label="이전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="play" aria-label="자동 재생"><svg viewBox="0 0 24 24" fill="currentColor"><path id="pi" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+  <button id="next" aria-label="다음"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="prog"><i id="pg"></i></div>
+  <span id="count">1 / 11</span>
+  <span id="ttl"></span>
+  <button id="gridbtn" aria-label="목차"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+  <button id="fs" aria-label="전체 화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="grid" role="dialog" aria-label="목차"><ul></ul></div>
+
+<script>
+{
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length;
+let cur=0,playing=true,t0=performance.now(),elapsed=0,timers=[];
+const $=id=>document.getElementById(id);
+
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.setProperty('--s',s)}
+addEventListener('resize',fit);fit();
+
+/* waves */
+const waves=[...document.querySelectorAll('.wave')];
+waves.forEach(w=>{w.innerHTML='<i></i>'.repeat(+w.dataset.bars)});
+function drawWaves(t){
+  const sl=slides[cur];
+  sl.querySelectorAll('.wave').forEach(w=>{
+    const bars=w.children,n=bars.length,ph=(t/5200)%1;
+    for(let i=0;i<n;i++){
+      const x=i/n;
+      const env=Math.sin(x*Math.PI)**.6;
+      const v=(Math.sin(i*.21+t/420)*.5+.5)*(Math.sin(i*.067-t/900)*.5+.5)*.85+.12*(Math.sin(i*1.7+t/150)*.5+.5);
+      bars[i].style.transform='scaleY('+Math.max(.04,v*env).toFixed(3)+')';
+      bars[i].classList.toggle('h',Math.abs(x-ph)<.045);
+    }
+  });
+}
+
+/* meters */
+document.querySelectorAll('.meter').forEach(m=>{m.innerHTML='<i></i>'.repeat(9)});
+function drawMeters(t){
+  if(slides[cur].dataset.title!=='세 개의 그라운드')return;
+  document.querySelectorAll('.strip').forEach((s,k)=>{
+    const act=s.classList.contains('act');
+    [...s.querySelectorAll('.meter i')].forEach((b,i)=>{
+      const v=act?(.35+.6*(Math.sin(t/230+i*.9+k)*.5+.5)):(.08+.15*(Math.sin(t/400+i)*.5+.5));
+      b.style.height=(v*100).toFixed(1)+'%';
+    });
+  });
+}
+
+function loop(t){
+  drawWaves(t);drawMeters(t);
+  if(playing){
+    elapsed=t-t0;const d=+slides[cur].dataset.dur||9000;
+    $('pg').style.width=Math.min(100,elapsed/d*100)+'%';
+    if(elapsed>=d){go(cur+1>=N?0:cur+1)}
+  }
+  requestAnimationFrame(loop);
+}
+
+/* count-up */
+function countUp(sl){
+  sl.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count,start=performance.now()+600,dur=1800;
+    const step=now=>{const p=Math.min(1,Math.max(0,(now-start)/dur));const e=1-Math.pow(1-p,4);el.textContent=Math.round(to*e).toLocaleString('en-US');if(p<1&&sl.classList.contains('on'))requestAnimationFrame(step)};
+    el.textContent='0';requestAnimationFrame(step);
+  });
+}
+
+/* cyclers: letters & strips */
+function cycler(root,sel,ms){
+  const items=[...root.querySelectorAll(sel)];let i=0,user=false;
+  const set=k=>{i=k;items.forEach((el,j)=>el.classList.toggle('act',j===k));if(sel==='.strip')items.forEach((el,j)=>el.querySelector('.knob').style.setProperty('--lvl',j===k?'82%':'30%'))};
+  items.forEach((el,k)=>{
+    el.addEventListener('click',e=>{e.stopPropagation();user=true;set(k);t0=performance.now()});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();user=true;set(k)}});
+  });
+  return{start(){user=false;set(0);const id=setInterval(()=>{if(!user)set((i+1)%items.length)},ms);timers.push(id)}};
+}
+const letters=cycler($('letters'),'.lt',3200);
+const strips=cycler($('strips'),'.strip',3800);
+const hooks={'TTL의 의미':()=>letters.start(),'세 개의 그라운드':()=>strips.start(),'숫자로 본 TTL':s=>countUp(s)};
+
+/* nav */
+const dots=$('dots');
+dots.innerHTML=slides.map((s,i)=>'<button aria-label="'+(i+1)+'. '+s.dataset.title+'"></button>').join('');
+$('grid').querySelector('ul').innerHTML=slides.map((s,i)=>'<li><button data-i="'+i+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+s.dataset.title+'</button></li>').join('');
+
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  timers.forEach(clearInterval);timers=[];
+  slides[cur].classList.remove('on');
+  cur=i;
+  const sl=slides[cur];
+  void sl.offsetWidth;sl.classList.add('on');
+  hooks[sl.dataset.title]?.(sl);
+  t0=performance.now();$('pg').style.width='0%';
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===cur));
+  [...$('grid').querySelectorAll('li button')].forEach((b,k)=>b.classList.toggle('cur',k===cur));
+  $('count').textContent=(cur+1)+' / '+N;
+  $('ttl').textContent=sl.dataset.title;
+  try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
+}
+function setPlay(p){playing=p;$('pi').setAttribute('d',p?'M7 5h4v14H7zM13 5h4v14h-4z':'M8 5l11 7-11 7z');$('play').setAttribute('aria-label',p?'일시정지':'자동 재생');if(p)t0=performance.now()-elapsed}
+const next=()=>go(cur+1>=N?0:cur+1),prev=()=>go(cur-1);
+$('next').onclick=next;$('prev').onclick=prev;
+$('play').onclick=()=>setPlay(!playing);
+$('restart').onclick=()=>go(0);
+dots.onclick=e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))};
+$('gridbtn').onclick=()=>$('grid').classList.toggle('open');
+$('grid').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i);$('grid').classList.remove('open')};
+$('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('.lt,.strip')&&(e.key==='Enter'||e.key===' '))return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();prev()}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='p'||k==='P')setPlay(!playing);
+  else if(k==='g'||k==='G')$('grid').classList.toggle('open');
+  else if(k==='f'||k==='F')$('fs').onclick();
+  else if(k==='Escape')$('grid').classList.remove('open');
+  else if(/^[1-9]$/.test(k))go(+k-1);
+});
+let tx=null;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null});
+let idle;
+const wake=()=>{$('bar').classList.remove('idle');dots.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{$('bar').classList.add('idle');dots.classList.add('idle')},3000)};
+addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});addEventListener('keydown',wake);wake();
+
+const h=/^#s(\d+)$/.exec(location.hash);
+go(h?(+h[1]-1):0);
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
