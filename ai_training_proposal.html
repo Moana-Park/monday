@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI로 기획하기 제안서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,800;0,900;1,700&family=Instrument+Serif:ital@1&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a proposal read once by a CEO and 경영지원팀, with the swagger of the reference video
+   IDEA the client's black-and-white motion proposal: light cover, charcoal chapters, white squiggle-and-star marks
+   PICTURE the thick black double loop on the cover; per chapter the live figure (share donut, break-even bars, course ribbons)
+   COLOUR light #F1F1EF, charcoal #1E1F22, white, two greys; no hue
+   TYPE Inter Tight 900 tight + Noto Sans KR; chapter titles open with an Instrument Serif italic letter
+   LAYOUT cover title top left, loop at bottom right; chapters: title left, content right on laptop, stacked on phone */
+@property --p{syntax:'<number>';inherits:true;initial-value:100}
+:root{color-scheme:dark;--lt:#F1F1EF;--dk:#1E1F22;--dk2:#26272B;--wh:#FFFFFF;--g1:#B9BABD;--g2:#7C7E83;--g3:#3A3B40;--ink:#161618}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--dk);color:var(--wh);font:16px/1.6 'Inter Tight','Noto Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.band{position:relative;padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px);overflow:hidden}
+.dark{background:var(--dk);color:var(--wh)}
+.dark::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.light{background:var(--lt);color:var(--ink)}
+.light p,.light li{color:#4A4B4F}
+p{margin:0;color:var(--g1);max-width:66ch}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h3{font-size:19px;letter-spacing:-.01em;line-height:1.3}
+.tt{font-size:clamp(44px,6vw,84px);font-weight:800;letter-spacing:-.045em;line-height:.98}
+.tt .c0{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0;margin-right:.02em}
+.hd{font-family:'Noto Sans KR',sans-serif;font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--wh);margin-top:20px;max-width:24ch}
+.light .hd{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:start}
+.sm{font-size:14px;color:var(--g2)}
+.src{font-size:13px;color:var(--g2);margin-top:18px}
+.src a{color:inherit}
+/* squiggle */
+.sq{position:absolute;width:clamp(120px,15vw,210px);height:auto;pointer-events:none;color:var(--wh)}
+.sq path{fill:none;stroke:currentColor;stroke-width:22;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:0}
+.sq polygon{fill:currentColor;transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.light .sq{color:var(--ink)}
+/* reveal + typing (only when JS runs) */
+html.js .rv{opacity:.1;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .in .rv{opacity:1;transform:none}
+html.js .tt span{opacity:0;transition:opacity .01s linear;transition-delay:var(--d,0s)}
+html.js .in .tt span{opacity:1}
+html.js .sq path{stroke-dashoffset:900;transition:stroke-dashoffset 1.6s cubic-bezier(.4,.1,.2,1) .2s}
+html.js .in .sq path,html.js .in.sq path{stroke-dashoffset:0}
+html.js .sq polygon{opacity:0;transition:opacity .6s 1.3s}
+html.js .in .sq polygon{opacity:1}
+/* nav */
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--wh);mix-blend-mode:difference;z-index:30}
+.fm{position:fixed;right:16px;top:120px;z-index:40;display:flex;flex-direction:column;gap:2px;padding:8px;background:rgba(22,22,24,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border:1px solid rgba(255,255,255,.18);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.15);transition:background .25s;touch-action:none;user-select:none}
+.fm .grip{display:flex;align-items:center;justify-content:space-between;gap:10px;height:34px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--g2);font:700 12px/1 'Inter Tight',sans-serif;cursor:grab}
+.fm .grip:active{cursor:grabbing}
+.fm .grip,.fm .fold{color:#E4E4E6;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.fm .grip i{width:14px;height:10px;background:radial-gradient(circle,var(--g1) 1.5px,transparent 2px) 0 0/5px 5px}
+.fm .fold{border:0;background:transparent;color:var(--g1);font:700 12px/1 'Inter Tight',sans-serif;cursor:pointer;padding:6px;border-radius:8px}
+.fm:hover,.fm:focus-within{background:rgba(22,22,24,.82)}
+.fm a{display:block;color:#E4E4E6;text-shadow:0 1px 2px rgba(0,0,0,.5);text-decoration:none;font-size:14px;font-weight:600;padding:9px 14px;border-radius:10px;white-space:nowrap}
+.fm a:hover,.fm a:focus-visible{color:var(--wh);background:#2C2D31;outline:none}
+.fm a.on{background:var(--wh);color:var(--dk)}
+.fm button:focus-visible{outline:2px solid var(--wh)}
+.fm.mini a{display:none}
+/* cover */
+.cover{min-height:min(100svh,860px);display:flex;flex-direction:column;justify-content:space-between;padding-bottom:0}
+.light .en{font-size:clamp(40px,6.4vw,92px);font-weight:900;letter-spacing:-.055em;line-height:.9;text-transform:lowercase;color:var(--ink)}
+.light .ko{font-family:'Noto Sans KR',sans-serif;font-size:clamp(60px,10vw,150px);font-weight:900;letter-spacing:-.06em;line-height:1;margin-top:34px;color:var(--ink)}
+.light .for{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--ink);margin-top:22px}
+.light .by{margin-top:40px;font-size:14px;line-height:1.4;color:var(--ink)}
+.by b{display:block;font-weight:800}
+.cover .wrap{width:100%}
+.loop{display:block;margin-left:auto;width:clamp(260px,38vw,560px);height:auto;margin-top:-20px}
+.loop path{fill:none;stroke:var(--ink);stroke-width:46;stroke-dasharray:1400;stroke-dashoffset:0}
+@media(prefers-reduced-motion:no-preference){html.js .loop path{stroke-dashoffset:1400;animation:draw 2.2s cubic-bezier(.4,.1,.2,1) .5s forwards}
+html.js .loop path+path{animation-delay:1s}}
+html.js .cover .cv{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+html.js .cover .cv:nth-child(2){animation-delay:.15s}
+html.js .cover .cv:nth-child(3){animation-delay:.3s}
+html.js .cover .cv:nth-child(4){animation-delay:.45s}
+/* summary */
+.ask{font-family:'Noto Sans KR',sans-serif;font-size:clamp(20px,2vw,26px);font-weight:500;line-height:1.55;color:var(--wh);max-width:40ch}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--g3)}
+.fig1{padding:28px 22px 0 0}
+.fig1+.fig1{padding-left:22px;border-left:1px solid var(--g3)}
+.num{font-size:clamp(44px,5.6vw,80px);font-weight:900;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.num small{font-size:.36em;font-weight:700;letter-spacing:-.01em;margin-left:3px}
+.fig1 p{margin-top:12px;font-size:14px;line-height:1.5}
+/* bullets like the video */
+.bl{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.bl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:18px;align-items:start}
+.bl b{position:relative;padding-left:20px;color:var(--wh);font-weight:700;line-height:1.3}
+.bl b::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:currentColor}
+.bl p{font-size:15px}
+.light .bl b{color:var(--ink)}
+/* donut */
+.mk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:36px;align-items:center;margin-top:8px}
+.donut{--p:100;width:clamp(170px,19vw,240px);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--wh) 0 calc(var(--p)*.533%),var(--g1) 0 calc(var(--p)*.85%),var(--g2) 0 calc(var(--p)*1%),transparent 0);-webkit-mask:radial-gradient(circle,transparent 46%,#000 47%);mask:radial-gradient(circle,transparent 46%,#000 47%)}
+html.js .donut{--p:0}
+html.js .donut.on{--p:100;transition:--p 1.8s cubic-bezier(.3,.6,.2,1) .2s}
+.donut{transition:transform .4s}.mk:hover .donut{transform:scale(1.04) rotate(-6deg)}
+.lg{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lg li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px;padding-bottom:12px;border-bottom:1px solid var(--g3)}
+.lg i{width:14px;height:14px;border-radius:50%}
+.lg b{font-size:22px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.dots{display:flex;gap:5px;margin-top:6px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--wh)}
+.dots i.f{background:var(--wh)}
+/* goals (light) */
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px}
+.goals div{border-top:3px solid var(--ink);padding-top:16px}
+.goals h3{font-size:22px;letter-spacing:-.03em}
+.goals p{margin-top:8px;font-size:15px}
+/* break-even */
+.be{position:relative;padding-top:34px}
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 5.4em;gap:14px;align-items:center;font-size:15px;margin-bottom:12px}
+.hb .t{height:38px;background:var(--g3);position:relative;overflow:hidden}
+.hb .t i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--wh);transform-origin:0 50%}
+html.js .hb .t i{transform:scaleX(0)}
+html.js .on .hb .t i{transform:scaleX(1);transition:transform 1.3s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.hb{transition:opacity .3s}.be:hover .hb{opacity:.45}.be .hb:hover{opacity:1}
+.hb .v{text-align:right;font-weight:800;white-space:nowrap}
+.line{position:absolute;top:0;bottom:12px;border-left:2px dashed var(--wh);pointer-events:none}
+.line span{position:absolute;top:0;left:8px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--dk);padding:0 6px}
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:40px}
+.tot div{background:var(--dk2);padding:24px}
+.tot b{display:block;font-size:clamp(28px,3vw,40px);font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+.tot p{margin-top:8px;font-size:14px}
+/* curriculum */
+.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:48px}
+.parts div{background:var(--dk2);padding:20px}
+.parts .sm{font-weight:700}
+.parts h3{margin:6px 0 8px}
+.parts p{font-size:14px;line-height:1.55}
+.rib{margin-top:40px;display:grid;gap:16px}
+.rl{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;align-items:center}
+.rl>b{font-size:15px}
+.seg{display:flex;height:46px;gap:3px}
+.seg i{flex:var(--m) 1 0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:800;overflow:hidden;white-space:nowrap;transform-origin:0 50%}
+.seg .L{background:var(--wh);color:var(--dk)}
+.seg .P{border:2px solid var(--wh);color:var(--wh)}
+.seg .R{background:var(--g3);color:var(--g1)}
+html.js .seg i{opacity:0;transform:scaleX(.3)}
+html.js .on .seg i{opacity:1;transform:none;transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k)*.07s + .2s)}
+.seg i:hover{filter:brightness(1.25)}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--g2);margin-top:8px}
+.cnote{margin-top:16px;font-size:14px;color:var(--g1)}
+.key i{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:48px}
+.cols h3{padding-bottom:12px;border-bottom:2px solid var(--wh)}
+.cols ol{list-style:none;margin:0;padding:0}
+.cols li{display:grid;grid-template-columns:3.3em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--g3);font-size:14px;color:var(--g1);line-height:1.45}
+.cols time{font-weight:800;color:var(--wh);font-variant-numeric:tabular-nums}
+.cols li b{color:var(--wh)}
+.tag{display:inline-block;font-size:11px;font-weight:800;background:var(--wh);color:var(--dk);padding:0 7px;margin-left:6px;border-radius:999px;vertical-align:1px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px;margin-top:48px}
+.demo div{border:1.5px solid var(--g3);padding:26px}
+.demo .sm{font-weight:700;margin-bottom:8px}
+.demo h3{font-size:22px;letter-spacing:-.03em;margin-bottom:10px}
+.demo p{font-size:15px}
+.demo .nx{background:var(--wh);border-color:var(--wh)}
+.demo .nx h3{color:var(--ink)}
+.demo .nx p{color:#4A4B4F}
+/* security table */
+.tbl{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;padding:12px 14px;color:var(--dk);background:var(--wh)}
+td{padding:13px 14px;border-bottom:1px solid var(--g3);vertical-align:top;color:var(--g1)}
+td:first-child{font-weight:700;color:var(--wh);white-space:nowrap}
+.secu{margin-top:72px;padding-top:40px;border-top:1px solid var(--g3)}
+.secuh{font-size:clamp(20px,2vw,26px);letter-spacing:-.03em;margin-bottom:6px}
+.secu .tbl{margin-top:24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px}
+.chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.chk li{position:relative;padding-left:30px;font-size:15px;color:var(--g1)}
+.chk li::before{content:"";position:absolute;left:0;top:3px;width:17px;height:17px;border:2px solid var(--wh);border-radius:3px}
+.chk.no li::before{content:"×";border:0;color:var(--wh);font-weight:900;font-size:21px;top:-6px;left:2px}
+/* coach */
+.cv{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--g3)}
+.cv .av{width:52px;height:52px;border-radius:50%;border:2px solid var(--wh);display:grid;place-items:center;font-weight:800;font-size:13px;letter-spacing:-.02em}
+.cv b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;text-transform:uppercase}
+.cv span{font-size:13px;color:var(--g2)}
+.cv time{font-weight:700;color:var(--g1);font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ai{margin:18px 0 0;padding-left:20px;color:var(--g1)}
+.ai li{margin-bottom:8px;font-size:15px}
+/* pricing */
+.qs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.q{border:1.5px solid var(--g3);padding:28px}
+.q.rec{background:var(--wh);color:var(--ink);border-color:var(--wh)}
+.q h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:800;border:1.5px solid currentColor;border-radius:999px;padding:1px 10px}
+.sum{font-size:clamp(40px,4.8vw,64px);font-weight:900;letter-spacing:-.05em;line-height:1;margin:20px 0 6px;white-space:nowrap}
+.q .sm{color:var(--g2)}
+.q table{margin-top:20px;font-size:14px}
+.q td{padding:9px 0;border-color:var(--g3);color:var(--g1)}
+.q td:first-child{font-weight:500;white-space:normal;color:var(--g1)}
+.q td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.q tr.s td{font-weight:800;color:var(--wh)}
+.q.rec td{border-color:#DADADC;color:#4A4B4F}
+.q.rec tr.s td{color:var(--ink)}
+.terms{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.terms li{padding:12px 0;border-bottom:1px solid var(--g3);font-size:15px;color:var(--g1)}
+.terms b{color:var(--wh);margin-right:8px}
+/* closing */
+.end{padding-bottom:0}
+.light .big{font-size:clamp(44px,7vw,104px);font-weight:900;letter-spacing:-.055em;line-height:.95;color:var(--ink)}
+.light .tag2{font-family:'Noto Sans KR',sans-serif;font-style:italic;font-weight:700;font-size:clamp(18px,1.8vw,22px);color:var(--ink);margin-top:20px}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:8px}
+.steps li{font-size:15px;color:#4A4B4F}
+.steps b{color:var(--ink);margin-right:10px}
+.contact{margin-top:40px;display:grid;gap:14px;font-size:15px}
+.contact b{display:block;color:var(--ink);font-weight:800}
+.contact span{font-size:12px;color:#7A7B7F}
+.endg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes up{from{opacity:0;transform:translateY(36px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.parts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fig1:nth-child(3){border-left:0;padding-left:0}.fig1{padding-bottom:24px}}
+@media(max-width:700px){.goals,.tot,.two,.qs,.demo,.terms,.endg{grid-template-columns:minmax(0,1fr)}.bl li{grid-template-columns:minmax(0,1fr);gap:6px}.mk{grid-template-columns:minmax(0,1fr);justify-items:center}.lg{width:100%}}
+@media(max-width:560px){.cols,.parts{grid-template-columns:minmax(0,1fr)}.rl{grid-template-columns:minmax(0,1fr);gap:6px}.seg i{font-size:0}.hb{grid-template-columns:6.4em minmax(0,1fr) 4.8em;font-size:13px}table{font-size:13px}th,td{padding:9px 6px}.cv li{grid-template-columns:52px minmax(0,1fr)}.cv time{grid-column:2}.sq{width:96px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="bar"></div>
+
+<header class="band light cover in">
+ <div class="wrap">
+  <p class="en cv">ai training<br>proposal</p>
+  <h1 class="ko cv">AI로 기획하기</h1>
+  <p class="for cv">클로드 AI 사내 교육 제안서 for TTL커뮤니케이션즈</p>
+  <p class="by cv"><b>presented by</b>PARK SANGHEE · 박상희 · 2026년 12월</p>
+ </div>
+ <svg class="loop" viewBox="0 0 440 230" aria-hidden="true"><path d="M30 260 C30 40 250 40 250 260"/><path d="M190 260 C190 40 410 40 410 260"/></svg>
+</header>
+
+<nav class="fm" id="fm" aria-label="섹션 이동">
+ <div style="display:flex;align-items:center;justify-content:space-between"><button class="grip" id="grip" type="button" aria-label="메뉴 위치 옮기기 (끌어서 이동)"><i></i>MENU</button><button class="fold" id="fold" type="button" aria-expanded="true">접기</button></div>
+ <a href="#summary">요약</a><a href="#background">배경</a><a href="#goals">목표</a><a href="#impact">기대효과</a><a href="#curriculum">커리큘럼</a><a href="#coach">강사소개</a><a href="#pricing">강의료</a>
+</nav>
+
+<section class="band dark sec" id="summary">
+ <div class="sqh" data-pos="right:-10px;top:30px" data-flip="0"></div>
+ <div class="wrap">
+  <div class="grid">
+   <div><h2 class="tt">Executive Summary</h2></div>
+   <div>
+    <p class="ask rv">우리 팀 4명이 4시간 뒤부터 클로드로 일하도록 만드는 과정입니다.</p>
+    <p class="rv" style="margin-top:22px">기획자가 일하는 방식(목적, 맥락, 형태, 기준, 검토)을 그대로 AI에게 일 시키는 법으로 옮겨, AI가 처음인 직원도 클로드를 “일 잘하는 동료”로 쓰게 만듭니다.</p>
+   </div>
+  </div>
+  <div class="figs live" id="figs">
+   <div class="fig1 rv"><div class="num" data-to="53.3" data-d="1">53.3<small>%</small></div><p>올해 2분기 국내 생성형 AI 카드 결제액 중 클로드 비중. 1위</p></div>
+   <div class="fig1 rv"><div class="num" data-to="4" data-d="0">4<small>/4</small></div><p>우리 팀 전원이 “프롬프트를 어떻게 써야 할지 모른다”고 답함</p></div>
+   <div class="fig1 rv"><div class="num" data-to="1.5" data-d="1">1.5<small>시간</small></div><p>1인이 한 달에 이만큼만 아껴도 팀 플랜 비용을 넘습니다</p></div>
+   <div class="fig1 rv"><div class="num" data-to="3.7" data-d="1">3.7<small>배</small></div><p>전사 32명 도입 시 비용 대비 효과 (보수적 추정)</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark sec" id="background">
+ <div class="sqh" data-pos="left:-30px;bottom:40px" data-flip="1"></div>
+ <div class="wrap grid">
+  <div>
+   <h2 class="tt">Background</h2>
+   <p class="hd rv">업무용 AI는 이미 클로드로 옮겨 가고, 우리 팀은 아직 첫 지시를 고민합니다</p>
+  </div>
+  <div>
+   <div class="mk rv">
+    <div class="donut live" role="img" aria-label="2026년 2분기 국내 생성형 AI 카드 결제액 비중: 클로드 53.3%, 챗GPT 31.7%, 그 외 15.0%"></div>
+    <div>
+     <h3>국내 생성형 AI 카드 결제액, 2026년 2분기</h3>
+     <ul class="lg" style="margin-top:16px">
+      <li><i style="background:var(--wh)"></i><span>클로드 · 2,441억 원</span><b>53.3%</b></li>
+      <li><i style="background:var(--g1)"></i><span>챗GPT · 1,455억 원</span><b>31.7%</b></li>
+      <li><i style="background:var(--g2)"></i><span>그 외 · 686억 원</span><b>15.0%</b></li>
+     </ul>
+    </div>
+   </div>
+   <p class="rv" style="margin-top:22px;font-size:15px">클로드는 3월 처음 챗GPT를 앞섰고(42.4% 대 40.4%), 결제 주체의 약 60%가 법인입니다.</p>
+   <p class="src rv">출처: <a href="https://www.hankyung.com/article/2026071928531">한국경제·한경에이셀 2분기 보고서</a>, <a href="https://www.hankyung.com/article/2026042674691">1분기 보고서</a>. 그 외는 전체 4,582억 원에서 뺀 값</p>
+   <h3 class="rv" style="margin:48px 0 22px">우리 팀이 겪는 문제 (사전 설문, 4명)</h3>
+   <ul class="bl">
+    <li class="rv"><b>프롬프트<span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></b><p>4명 모두 어떻게 써야 할지 모릅니다. “얼마나 길게”, “뭐라고 써야 할지”가 가장 큰 고민입니다.</p></li>
+    <li class="rv"><b>이메일·공지<span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></b><p>4명 모두 이메일·공지문 작성에 시간을 씁니다. 보고서·문서 작성도 3명입니다.</p></li>
+    <li class="rv"><b>반복 업무<span class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></b><p>3명이 직원 Q&amp;A 답변, 게시판 관리, 콘텐츠 제작 같은 반복 업무를 줄이고 싶어 합니다.</p></li>
+    <li class="rv"><b>계정 현황<span class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></span></b><p>2명은 클로드 계정이 없고 2명은 무료 계정입니다.</p></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band light sec" id="goals">
+ <div class="sqh" data-pos="right:-20px;top:10px" data-flip="0"></div>
+ <div class="wrap">
+  <div class="grid" style="margin-bottom:52px">
+   <h2 class="tt">Goals</h2>
+   <p class="hd rv" style="margin-top:6px">수강 후, 내 업무 하나를 클로드로 끝낸 결과물을 들고 나갑니다</p>
+  </div>
+  <div class="goals">
+   <div class="rv"><h3>이해한다</h3><p>클로드가 잘하는 일과 못하는 일, 무료·유료·팀 플랜의 차이를 설명합니다.</p></div>
+   <div class="rv"><h3>세팅한다</h3><p>가입하고 학습 설정을 끄고, 구글 드라이브·노션 등 업무 도구를 연결합니다.</p></div>
+   <div class="rv"><h3>지시한다</h3><p>목적·맥락·형태·기준·자료 5가지 틀로 업무를 지시합니다.</p></div>
+   <div class="rv"><h3>검증한다</h3><p>답변 속 거짓 정보를 찾아내고, 피드백으로 결과물을 완성도 있게 고칩니다.</p></div>
+   <div class="rv"><h3>만든다</h3><p>공지문, 메일, 보고서 중 내 업무 1건을 클로드로 처리한 첫 결과물을 가져갑니다.</p></div>
+   <div class="rv"><h3>지킨다</h3><p>회사 자료를 넣기 전에 입력 금지 정보와 보안 수칙을 확인합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band dark sec" id="impact">
+ <div class="sqh" data-pos="right:-10px;top:20px" data-flip="0"></div>
+ <div class="wrap">
+  <div class="grid" style="margin-bottom:40px">
+   <h2 class="tt">Impact</h2>
+   <div><p class="hd rv" style="margin-top:6px">어느 직군이든 한 달 1.5시간 손익분기선을 넘습니다</p><p class="rv" style="margin-top:14px">광고대행사 직군별로 아낄 수 있는 1인 월 시간입니다. 실현율 50%를 적용한 보수적 추정입니다.</p></div>
+  </div>
+  <div class="be live" id="be">
+   <div class="hb"><span>AE·기획</span><div class="t"><i style="--w:100%"></i></div><span class="v">8.0시간</span></div>
+   <div class="hb"><span>카피·콘텐츠</span><div class="t"><i style="--w:81.3%"></i></div><span class="v">6.5시간</span></div>
+   <div class="hb"><span>퍼포먼스·미디어</span><div class="t"><i style="--w:58.8%"></i></div><span class="v">4.7시간</span></div>
+   <div class="hb"><span>경영지원</span><div class="t"><i style="--w:51.3%"></i></div><span class="v">4.1시간</span></div>
+   <div class="hb"><span>디자인</span><div class="t"><i style="--w:37.5%"></i></div><span class="v">3.0시간</span></div>
+   <div class="hb"><span>대표·임원</span><div class="t"><i style="--w:27.5%"></i></div><span class="v">2.2시간</span></div>
+   <div class="line" id="bel"><span>손익분기 1.5시간</span></div>
+  </div>
+  <div class="tot">
+   <div class="rv"><b>월 약 44만 원</b><p>우리 팀 4명이 아끼는 시간의 가치. 1안 교육비는 약 3개월이면 회수됩니다.</p></div>
+   <div class="rv"><b>3.7배</b><p>전사 32명 도입 시 월 약 319만 원어치 시간 대 팀 플랜 월 약 86만 원.</p></div>
+   <div class="rv"><b>같은 틀, 같은 품질</b><p>팀이 같은 지시 틀과 프롬프트를 공유해 결과물 품질이 고르게 됩니다.</p></div>
+  </div>
+  <p class="src rv">가정: 시간당 인건비 약 1.8만 원(월 381.8만 원 ÷ 209시간), 팀 플랜 인당 월 20달러(연간 결제), 1달러 1,350원. 실제 효과는 2주 사용 기록표로 확인합니다.</p>
+ </div>
+</section>
+
+<section class="band dark sec" id="curriculum" style="background:var(--dk2)">
+ <div class="sqh" data-pos="right:-10px;top:20px" data-flip="0"></div>
+ <div class="wrap">
+  <div class="grid">
+   <h2 class="tt">Curriculum</h2>
+   <p class="hd rv" style="margin-top:6px">9개 모듈을 하루에. 실습을 2시간 하는 1안을 권합니다</p>
+  </div>
+  <div class="parts">
+   <div class="rv" style="background:var(--dk)"><p class="sm">Part 1</p><h3>클로드와 친해지기</h3><p>01 클로드 개념 알기<br>02 업무 세팅하기</p></div>
+   <div class="rv" style="background:var(--dk)"><p class="sm">Part 2</p><h3>프롬프트</h3><p>03 프롬프트란 무엇인가<br>04 프롬프트 작성하기</p></div>
+   <div class="rv" style="background:var(--dk)"><p class="sm">Part 3</p><h3>결과물 다루기</h3><p>05 거짓 정보 찾고 구분하기<br>06 결과물 보완하기</p></div>
+   <div class="rv" style="background:var(--dk)"><p class="sm">Part 4</p><h3>시연과 실습</h3><p>07 샘플 시연 · 08 프롬프트 작성해 보기 · 09 무료 클로드에 넣어 보기</p></div>
+  </div>
+  <div class="rib live" id="rib"></div>
+  <div class="key"><span><i style="background:var(--wh)"></i>강의·시연</span><span><i style="border:2px solid var(--wh)"></i>실습·토론</span><span><i style="background:var(--g3)"></i>휴식</span></div>
+  <p class="cnote rv">※ 커리큘럼은 협의 및 논의를 통해 내용이 변동될 수 있습니다.</p>
+  <div class="cols" id="cols"></div>
+  <div class="demo">
+   <div class="rv"><p class="sm">시연 ①</p><h3>클로드로 보고서 만들기</h3><p>국내외 도입 사례·비용·효과를 조사해 출처가 붙은 1장 보고서와 발표 자료까지 만듭니다. 이 결과물이 그대로 우리 회사 도입 검토 자료가 됩니다.</p></div>
+   <div class="rv"><p class="sm">시연 ②</p><h3>공지사항 만들어 배포하기</h3><p>몇 줄 메모로 전 직원·팀장·외부용 공지문을 만들고, 메일·메신저 형식으로 다듬어 배포합니다. 수강생이 바로 따라 합니다.</p></div>
+   <div class="rv nx"><p class="sm">다음 단계 · 심화 1</p><h3>프롬프트 스킬 만들기</h3><p>자주 쓰는 지시(제안서·카피·리포트·공지)를 스킬로 저장해 팀 전체가 같은 품질로 씁니다.</p></div>
+   <div class="rv nx"><p class="sm">다음 단계 · 심화 2</p><h3>업무 자동화</h3><p>노션·구글 드라이브를 연결해 직원 Q&amp;A, 공지, 리포트 같은 반복 업무를 자동으로 처리합니다.</p></div>
+  </div>
+  <div class="secu" id="security">
+   <h3 class="rv secuh">수업 안의 보안 · 실습은 가상 데이터로만, 회사 자료는 기준을 세운 뒤에</h3>
+   <p class="rv" style="margin-top:10px">02 업무 세팅에서 학습 설정을 끄고, 05 거짓 정보 구분에서 입력 금지 정보를 다룹니다.</p>
+<div class="tbl rv"><table>
+   <thead><tr><th>항목</th><th>무료·Pro (개인용)</th><th>팀 플랜 (업무용)</th></tr></thead>
+   <tbody>
+    <tr><td>모델 학습</td><td>“Claude 개선 지원”을 켜면 학습에 쓰일 수 있음. 설정에서 끌 수 있음</td><td>기본적으로 학습에 쓰지 않음</td></tr>
+    <tr><td>보관 기간</td><td>학습을 허용하면 최대 5년, 허용하지 않으면 30일</td><td>회사 계약과 조직 설정을 따름</td></tr>
+    <tr><td>데이터 관리</td><td>개인</td><td>회사가 관리자. 구성원 관리, 대화 기록 내보내기 가능</td></tr>
+   </tbody>
+  </table></div>
+  <div class="two">
+   <div class="rv"><h3>입력하면 안 되는 정보</h3>
+    <ul class="chk no"><li>주민등록번호, 여권번호, 계좌번호 같은 식별 정보</li><li>동료·고객·광고주 담당자 등 제3자의 개인정보</li><li>공개 전 캠페인, 광고주 계약 조건, 견적·단가, 내부 의사결정</li><li>합치면 특정인이나 특정 광고주가 드러나는 단서</li></ul></div>
+   <div class="rv"><h3>수강생이 교육 중 바로 하는 설정</h3>
+    <ul class="chk"><li>설정 › 개인정보 보호 › “AI 모델 개선 지원” 끄기</li><li>드라이브·노션 연결은 필요한 권한만 허용</li><li>민감한 대화는 바로 삭제 (30일 안에 서버에서도 삭제)</li></ul></div>
+  </div>
+  <p class="src rv">근거: 개인정보보호위원회 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」(2026.5, <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=222055">해설</a>), 국가정보원 「AI 보안 가이드북」(2025.12, <a href="https://www.cio.com/article/4103809/">보도</a>), <a href="https://privacy.claude.com/ko/articles/10023580">Claude 개인정보 보호 센터</a>, <a href="https://support.claude.com/en/articles/7996868-is-my-data-used-for-model-training">상용 제품 데이터 정책</a>. 회사 자료를 본격적으로 쓰려면 팀 플랜(인당 월 20달러, 연간 결제) 전환을 권합니다.</p>
+  </div>
+ </div>
+</section>
+<section class="band dark sec" id="coach" style="background:var(--dk2)">
+ <div class="sqh" data-pos="left:-60px;bottom:-80px" data-flip="1"></div>
+ <div class="wrap grid">
+  <div>
+   <h2 class="tt">Our Coach</h2>
+   <p class="hd rv">17년 기획 실무자가, 기획자의 눈높이로</p>
+   <p class="rv" style="margin-top:16px">웹·플랫폼·헬스케어 분야에서 기획을 해 왔고, 지금은 현업에서 클로드로 기획 문서와 프로토타입을 직접 만듭니다. 개발자가 아닌 기획자의 언어로 가르칩니다.</p>
+   <ul class="ai rv">
+    <li>서비스 정책서를 클로드로 작성·관리하고, 반복 작성 방식을 업무용 스킬로 표준화</li>
+    <li>앱 프로토타입을 클로드와 함께 수십 차례 고쳐 가며 고도화</li>
+    <li>시장 조사 보고서, 경영진 보고 자료, 국·영문 공지, 웹페이지 제작</li>
+   </ul>
+  </div>
+  <ol class="cv">
+   <li class="rv"><span class="av">AIM</span><div><b>에임메드</b><span>DTX파트 사업기획 팀장</span></div><time>2024~현재</time></li>
+   <li class="rv"><span class="av">CJ</span><div><b>CJ올리브영</b><span>플랫폼기획 PO</span></div><time>2021~2023</time></li>
+   <li class="rv"><span class="av">TMON</span><div><b>티몬</b><span>플랫폼기획 PO</span></div><time>2019~2021</time></li>
+   <li class="rv"><span class="av">DW</span><div><b>동원홈푸드</b><span>IT 기획</span></div><time>2018~2019</time></li>
+   <li class="rv"><span class="av">HM</span><div><b>한미약품</b><span>IT 헬스케어 파트 기획</span></div><time>2013~2016</time></li>
+   <li class="rv"><span class="av">JN</span><div><b>재능교육</b><span>방송사업본부 웹기획</span></div><time>2007~2012</time></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band dark sec" id="pricing">
+ <div class="sqh" data-pos="right:-10px;top:30px" data-flip="0"></div>
+ <div class="wrap">
+  <div class="grid" style="margin-bottom:44px">
+   <h2 class="tt">Pricing</h2>
+   <p class="hd rv" style="margin-top:6px">정가 시간당 30만 원, 첫 시범 과정만 27만 원</p>
+  </div>
+  <div class="qs">
+   <div class="q rec rv">
+    <h3>1안 · 당일 4시간 <span class="pill">권장</span></h3>
+    <div class="sum">1,518,000원</div><p class="sm">VAT 포함 · 1인당 약 34.5만 원 (공급가 ÷ 4명)</p>
+    <table><tbody>
+     <tr><td>강의료 (30만 원 × 4시간)</td><td>1,200,000</td></tr>
+     <tr><td>맞춤 설계비 (설문 분석, 커리큘럼, 교안·실습 자료)</td><td>300,000</td></tr>
+     <tr><td>시범 할인 (시간당 27만 원 적용)</td><td>−120,000</td></tr>
+     <tr class="s"><td>공급가액</td><td>1,380,000</td></tr>
+     <tr><td>부가세 (10%)</td><td>138,000</td></tr>
+    </tbody></table>
+   </div>
+   <div class="q rv">
+    <h3>2안 · 당일 3시간 <span class="pill">일정 부담 적음</span></h3>
+    <div class="sum">1,221,000원</div><p class="sm">VAT 포함 · 1인당 약 27.8만 원 (공급가 ÷ 4명)</p>
+    <table><tbody>
+     <tr><td>강의료 (30만 원 × 3시간)</td><td>900,000</td></tr>
+     <tr><td>맞춤 설계비 (설문 분석, 커리큘럼, 교안·실습 자료)</td><td>300,000</td></tr>
+     <tr><td>시범 할인 (시간당 27만 원 적용)</td><td>−90,000</td></tr>
+     <tr class="s"><td>공급가액</td><td>1,110,000</td></tr>
+     <tr><td>부가세 (10%)</td><td>111,000</td></tr>
+    </tbody></table>
+   </div>
+  </div>
+  <ul class="terms">
+   <li class="rv"><b>포함 사항</b>강의안(PDF), 가상 데이터 실습 자료, 프롬프트 요약지, 교통비</li>
+   <li class="rv"><b>교재비·재료비</b>별도 없음 (강의료에 포함)</li>
+   <li class="rv"><b>시범 할인</b>첫 시범 과정에만 적용. 이후 과정은 정가(시간당 30만 원)로 진행</li>
+   <li class="rv"><b>정산</b>강의 후 세금계산서 발행, 14일 이내 지급</li>
+   <li class="rv"><b>일정 변경</b>1회, 강의 3일 전까지 무료. 이후 취소 시 강의료의 50%</li>
+   <li class="rv"><b>자료 사용</b>TTL커뮤니케이션즈 사내 교육용으로 사용 가능</li>
+   <li class="rv"><b>회사 준비</b>강의실, 프로젝터(HDMI), 안정적인 와이파이</li>
+   <li class="rv"><b>수강생 준비</b>개인 노트북, 강의 전 클로드 무료 가입 완료</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band light end sec">
+ <div class="wrap endg">
+  <div>
+   <p class="big rv">Plan smarter<br>with Claude.</p>
+   <ol class="steps">
+    <li class="rv"><b>1</b>운영안 선택 (1안 4시간 / 2안 3시간)</li>
+    <li class="rv"><b>2</b>일정 확정, 무료 가입 안내</li>
+    <li class="rv"><b>3</b>강의</li>
+   </ol>
+   <div class="contact rv">
+    <div><b>psanghee7@gmail.com</b><span>email address</span></div>
+    <div><b>010.6370.0626</b><span>mobile · 박상희 PARK SANGHEE</span></div>
+   </div>
+  </div>
+  <svg class="loop" viewBox="0 0 440 230" aria-hidden="true"><path d="M30 260 C30 40 250 40 250 260"/><path d="M190 260 C190 40 410 40 410 260"/></svg>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* squiggle + starburst marks */
+const star=(cx,cy,r1,r2,n)=>{let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n,r=i%2?r2:r1;p.push((cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1))}return p.join(' ')};
+document.querySelectorAll('.sqh').forEach(h=>{
+ const flip=h.dataset.flip==='1';
+ h.outerHTML=`<svg class="sq" viewBox="0 0 240 260" style="${h.dataset.pos};${flip?'transform:scaleX(-1)':''}" aria-hidden="true"><path d="M30 30 C30 120 150 150 170 90 C190 30 100 20 90 90 C80 160 160 200 190 200"/><polygon points="${star(196,210,36,26,14)}"/></svg>`;
+});
+
+/* typed titles: first letter in serif italic */
+document.querySelectorAll('.tt').forEach(t=>{
+ const s=t.textContent;t.setAttribute('aria-label',s);
+ t.innerHTML=[...s].map((ch,i)=>`<span aria-hidden="true" class="${i===0?'c0':''}" style="--d:${(i*.045).toFixed(3)}s">${esc(ch)}</span>`).join('');
+});
+
+/* stagger reveal items inside each section */
+document.querySelectorAll('.sec').forEach(sec=>{sec.querySelectorAll('.rv').forEach((el,i)=>el.style.setProperty('--d',Math.min(i*.09,1.2).toFixed(2)+'s'))});
+document.querySelectorAll('.hb').forEach((el,i)=>el.querySelector('.t i').style.setProperty('--d',(i*.1+.2).toFixed(2)+'s'));
+
+/* curriculum */
+const plans=[
+ {name:'1안 · 당일 4시간',sub:'설명 약 2시간 + 실습 약 2시간',rows:[['0:00',10,'L','OT','오리엔테이션','강사 소개, 설문 결과, 오늘의 목표'],['0:10',20,'L','01','01 클로드 개념 알기','잘하는 일·못하는 일, ChatGPT·Gemini와 차이, 무료·유료·팀 플랜'],['0:30',25,'P','02','02 업무 세팅하기','가입, 학습 설정 끄기(보안), 도구 연결하기'],['0:55',10,'R','휴식','휴식',''],['1:05',10,'L','03','03 프롬프트란','업무 지시로서의 프롬프트, 같은 요청 다른 결과 비교'],['1:15',25,'L','04','04 프롬프트 작성하기','5가지 틀, 작성 규칙, 업무 지시법, 예시, 요구사항 전달'],['1:40',25,'P','08','08 프롬프트 작성해 보기','설문에 적은 내 업무 1개를 5가지 틀로'],['2:05',10,'R','휴식','휴식',''],['2:15',20,'L','05','05 거짓 정보 구분','틀리는 이유, 숫자·출처 확인, 입력 금지 정보와 보안 수칙'],['2:35',15,'P','06','06 결과물 보완하기','초안을 피드백으로 세 번 고쳐 완성하기'],['2:50',20,'L','07①','07 시연 ①','자료 조사 → 클로드로 보고서 만들기'],['3:10',20,'P','07②','07 시연 ②','공지사항 만들어 배포하기, 따라 하기'],['3:30',25,'P','09','09 무료 클로드에 넣어 보기','내 프롬프트를 넣고 결과 확인·수정 워크숍'],['3:55',5,'L','끝','마무리','']]},
+ {name:'2안 · 당일 3시간',sub:'설명 약 2시간 + 실습 약 1시간',rows:[['0:00',10,'L','OT','오리엔테이션','강사 소개, 설문 결과'],['0:10',20,'L','01','01 클로드 개념 알기','잘하는 일·못하는 일, 플랜 차이'],['0:30',20,'P','02','02 업무 세팅하기','가입, 학습 설정 끄기(보안), 도구 연결하기'],['0:50',30,'L','03·04','03·04 프롬프트','업무 지시로서의 프롬프트, 5가지 틀, 예시, 요구사항 전달'],['1:20',10,'R','휴식','휴식',''],['1:30',25,'L','05·06','05·06 검증과 보완','숫자·출처 확인, 입력 금지 정보와 보안 수칙, 피드백으로 고치기'],['1:55',25,'L','07','07 시연 ①②','클로드로 보고서 만들기, 공지 배포'],['2:20',35,'P','08→09','08 → 09 실습','내 업무 프롬프트 작성 후 무료 클로드에서 확인·수정'],['2:55',5,'L','끝','마무리','']]}
+];
+const labels=['1안 · 4시간','2안 · 3시간'];
+document.getElementById('rib').innerHTML=plans.map((p,j)=>{const m=p.rows.reduce((a,x)=>a+x[1],0);return `<div class="rl"><b>${esc(labels[j])}</b><div class="seg" style="width:${(m/240*100).toFixed(1)}%">${p.rows.map((x,k)=>`<i class="${x[2]}" style="--m:${x[1]};--k:${k}" title="${esc(x[0]+' '+x[4])}">${esc(x[3])}</i>`).join('')}</div></div>`}).join('');
+document.getElementById('cols').innerHTML=plans.map(p=>`<div class="rv"><h3>${esc(p.name)} · ${esc(p.sub)}</h3><ol>${p.rows.map(x=>`<li><time>${esc(x[0])}</time><div><b>${esc(x[4])}</b>${x[2]==='P'?'<span class="tag">실습</span>':''}${x[5]?'<br>'+esc(x[5]):''}</div></li>`).join('')}</ol></div>`).join('');
+document.querySelectorAll('#cols .rv').forEach((el,i)=>el.style.setProperty('--d',(i*.15+.3)+'s'));
+const cp=document.querySelector('#curriculum .parts');
+
+/* break-even line */
+const be=document.getElementById('be'),bel=document.getElementById('bel');
+const place=()=>{const t=be.querySelector('.t'),r=t.getBoundingClientRect(),b=be.getBoundingClientRect();bel.style.left=(r.left-b.left+r.width*1.5/8)+'px'};
+const ro=new ResizeObserver(place);ro.observe(be);place();
+
+/* count-up */
+const count=el=>{const to=parseFloat(el.dataset.to),d=+el.dataset.d,unit=el.querySelector('small').outerHTML,t0=performance.now();const step=n=>{const k=Math.min(1,(n-t0)/1500),e=1-(1-k)**3;el.innerHTML=(to*e).toFixed(d)+unit;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+/* section reveal (once) */
+const secs=[...document.querySelectorAll('.sec')],lives=[...document.querySelectorAll('.live')];
+const replay=el=>{el.classList.remove('on');void el.offsetWidth;el.classList.add('on');if(el.id==='figs')el.querySelectorAll('.num').forEach((n,i)=>setTimeout(()=>count(n),150+i*120))};
+if(reduce||!('IntersectionObserver' in window)){secs.forEach(s=>s.classList.add('in'));lives.forEach(l=>l.classList.add('on'))}
+else{
+ const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12});secs.forEach(s=>io.observe(s));
+ /* charts replay every time they come back into view */
+ const lo=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)replay(e.target);else e.target.classList.remove('on')}},{threshold:.35});lives.forEach(l=>lo.observe(l));
+}
+
+/* progress */
+const bar=document.getElementById('bar'),links=[...document.querySelectorAll('.fm a')],tg=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)})`;let cur=-1;tg.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* floating menu: drag anywhere, fold, remember position */
+const fm=document.getElementById('fm'),grip=document.getElementById('grip'),fold=document.getElementById('fold');
+let st={};try{st=JSON.parse(localStorage.getItem('fm2')||'{}')}catch(e){}
+const clamp=()=>{if(fm.style.right!=='auto')return;const r=fm.getBoundingClientRect(),x=Math.min(Math.max(8,r.left),innerWidth-r.width-8),y=Math.min(Math.max(8,r.top),innerHeight-r.height-8);fm.style.left=x+'px';fm.style.top=y+'px'};
+const save=()=>{try{localStorage.setItem('fm2',JSON.stringify({x:parseFloat(fm.style.left),y:parseFloat(fm.style.top),mini:fm.classList.contains('mini')}))}catch(e){}};
+const setMini=m=>{fm.classList.toggle('mini',m);fold.textContent=m?'펼치기':'접기';fold.setAttribute('aria-expanded',String(!m))};
+if(st.x!=null){fm.style.right='auto';fm.style.left=st.x+'px';fm.style.top=st.y+'px'}
+setMini(st.mini!=null?st.mini:innerWidth<700);
+if(st.x==null&&innerWidth<700){fm.style.top='auto';fm.style.bottom='16px'}
+clamp();
+let drag=null;
+grip.addEventListener('pointerdown',e=>{const r=fm.getBoundingClientRect();fm.style.bottom='auto';fm.style.right='auto';fm.style.left=r.left+'px';drag={dx:e.clientX-r.left,dy:e.clientY-r.top};grip.setPointerCapture(e.pointerId)});
+grip.addEventListener('pointermove',e=>{if(!drag)return;fm.style.left=(e.clientX-drag.dx)+'px';fm.style.top=(e.clientY-drag.dy)+'px';clamp()});
+const end=()=>{if(drag){drag=null;save()}};grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end);
+grip.addEventListener('keydown',e=>{const k={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!k)return;e.preventDefault();const r=fm.getBoundingClientRect();fm.style.bottom='auto';fm.style.right='auto';fm.style.left=(r.left+k[0])+'px';fm.style.top=(r.top+k[1])+'px';clamp();save()});
+fold.addEventListener('click',()=>{setMini(!fm.classList.contains('mini'));clamp();save()});
+links.forEach(a=>a.addEventListener('click',()=>{if(innerWidth<700){setMini(true);save()}}));
+addEventListener('resize',clamp);
+}
+</script>
+</body>
+</html>
